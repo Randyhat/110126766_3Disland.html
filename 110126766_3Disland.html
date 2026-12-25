@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071525">
-  <title>???????D ???????箏???/title>
+  <title>???????D ???????箏</title>
   <style>
     :root{font-family:Inter,"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef7ff;background:#061321;font-synthesis:none;text-rendering:optimizeLegibility;--glass:rgba(8,20,34,.86);--line:rgba(155,211,236,.18);--muted:#99b2c3;--accent:#67e8d2;--gold:#f7c873}
     *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{background:radial-gradient(ellipse at 50% 15%,#214b69,#081b2c 48%,#040b15 100%)}button,input,select,textarea{font:inherit}button{color:inherit;background:rgba(21,48,68,.88);border:1px solid rgba(152,210,231,.22);border-radius:10px;padding:9px 12px;cursor:pointer;transition:.18s ease}button:hover{background:rgba(48,100,125,.72);border-color:rgba(103,232,210,.55);transform:translateY(-1px)}button:disabled{opacity:.38;cursor:not-allowed;transform:none}.primary{background:#127a79;border-color:#55d5c3}.danger{background:#722e3d;border-color:#d96c7c}.small{padding:6px 9px;font-size:12px}.muted{color:var(--muted)}
@@ -18,19 +18,19 @@
 <body class="mode-edit">
   <div id="world" aria-label="3D ???????冽?琿????></div>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">??/div><div><strong>?????</strong><small>3D ???????憸??????璆??秋?</small></div></div>
+    <div class="brand"><div class="brand-mark"></div><div><strong>?????</strong><small>3D ???????憸??????璆??秋?</small></div></div>
     <button id="modeBtn" class="primary">?? ?株????</button>
-    <button id="tourBtn">?????????瘙?/button>
+    <button id="tourBtn">?????????瘙</button>
     <button id="sailBtn" class="visitor-only">????堊????結?嚗寞</button>
-    <button id="audioBtn">?? ?????/button>
-    <label class="select"><select id="styleSelect" aria-label="?▽??詨赯?><option value="lowpoly">????遴??????/option><option value="cyber">?? ?郭???制豆</option><option value="pastel">?? ??鈭亙?</option></select></label>
+    <button id="audioBtn">?? ??</button>
+    <label class="select"><select id="styleSelect" aria-label="?▽??詨赯?><option value="lowpoly">????遴????</option><option value="cyber">?? ?郭???制豆</option><option value="pastel">?? ??鈭亙?</option></select></label>
     <button id="saveBtn" class="edit-only">????殉朵?</button>
     <button id="exportBtn" class="edit-only">瞍???穿 HTML</button>
   </header>
   <aside class="editor" id="editor">
-    <h2>??憌脫?銋???/h2><p class="intro">?謘踐???謒怎??遴?????蹓潮?????朝蹇??頦察?方葭?桅??菟?????3D ??麾????遴乾豰?頩???菔???????/p>
+    <h2>??憌脫?銋</h2><p class="intro">?謘踐???謒怎??遴?????蹓潮?????朝蹇??頦察?方葭?桅??菟?????3D ??麾????遴乾豰?頩???菔??????</p>
     <section class="section"><div class="section-title"><span>?Ｘ??</span><span class="row"><button id="undoBtn" class="small" title="Ctrl+Z">???箸??</button><button id="redoBtn" class="small" title="Ctrl+Y">?????</button></span></div>
-      <div id="islandList" class="island-list"></div><div class="row" style="margin-top:8px"><button id="addIslandBtn" class="primary small">???????憌?/button><button id="deleteIslandBtn" class="danger small">??畸??閰?</button></div><div class="field"><label><span>????祈赯??????</span><input id="snapToggle" type="checkbox"></label></div>
+      <div id="islandList" class="island-list"></div><div class="row" style="margin-top:8px"><button id="addIslandBtn" class="primary small">???????憌</button><button id="deleteIslandBtn" class="danger small">??畸??閰?</button></div><div class="field"><label><span>????祈赯??????</span><input id="snapToggle" type="checkbox"></label></div>
     </section>
     <section class="section"><div class="section-title">??憌脤???</div>
       <div class="field"><label for="islandTitle">?祈????</label><input id="islandTitle" maxlength="42"></div>
@@ -39,26 +39,26 @@
       <div class="two"><div class="field"><label for="islandX">?選???X</label><input id="islandX" type="number" step="0.5"></div><div class="field"><label for="islandZ">?選???Z</label><input id="islandZ" type="number" step="0.5"></div></div>
       <div class="two"><div class="field"><label for="islandScale">??憌脫?? <span id="islandScaleText"></span></label><input id="islandScale" type="range" min="0.65" max="1.65" step="0.05"></div><div class="field"><label for="islandColor">??憌脫?湛</label><input id="islandColor" type="color"></div></div>
     </section>
-    <section class="section"><div class="section-title">????梁???箏??/div>
-      <div class="field"><label for="buildingType">?梁???塚撕?</label><select id="buildingType"><option value="house">????堆蹌?/option><option value="civic">?鞈???孵偎</option><option value="tower">????朱?</option><option value="lighthouse">???</option><option value="pagoda">??????/option><option value="dome">?砲?????/option></select></div>
-      <div class="two"><div class="field"><label for="buildingScale">?梁???剜? <span id="buildingScaleText"></span></label><input id="buildingScale" type="range" min="0.55" max="2" step="0.05"></div><div class="field"><label for="buildingColor">?梁???遴??/label><input id="buildingColor" type="color"></div></div>
+    <section class="section"><div class="section-title">????梁???箏</div>
+      <div class="field"><label for="buildingType">?梁???塚撕?</label><select id="buildingType"><option value="house">????堆蹌</option><option value="civic">?鞈???孵偎</option><option value="tower">????朱?</option><option value="lighthouse">???</option><option value="pagoda">????</option><option value="dome">?砲??</option></select></div>
+      <div class="two"><div class="field"><label for="buildingScale">?梁???剜? <span id="buildingScaleText"></span></label><input id="buildingScale" type="range" min="0.55" max="2" step="0.05"></div><div class="field"><label for="buildingColor">?梁???遴</label><input id="buildingColor" type="color"></div></div>
       <div class="two"><div class="field"><label for="buildingRotation">?摮? <span id="buildingRotationText"></span></label><input id="buildingRotation" type="range" min="0" max="6.28" step="0.05"></div><div class="field"><label for="buildingX">?梁?? X</label><input id="buildingX" type="number" step="0.25"></div></div>
       <div class="field"><label for="buildingZ">?梁?? Z</label><input id="buildingZ" type="number" step="0.25"></div>
     </section>
-    <section class="section"><div class="section-title">??堆??</div><div class="chip-row"><button data-prop="tree">?????寥</button><button data-prop="flower">??????</button><button data-prop="rock">????????/button><button id="deletePropBtn" class="danger">??畸???</button></div><p class="hint" id="propHint">?鞊???麾?綽?????嚗賃??菜捕??閰?????麾?????????/p></section>
-    <section class="section"><div class="section-title">?豰??麾??祆??????</div><div class="chip-row"><button data-sea="buoy">?? ??寧???/button><button data-sea="reef">????????/button><button id="deleteSeaBtn" class="danger">??畸??豰??麾</button></div>
-      <div class="two"><div class="field"><label for="linkFrom">????/label><select id="linkFrom"></select></div><div class="field"><label for="linkTo">?荒????/label><select id="linkTo"></select></div></div>
-      <div class="row"><select id="linkType"><option value="bridge">?? ???</option><option value="boat">???撖∴????</option><option value="airship">?謆???????</option></select><button id="addLinkBtn" class="small">???梁?????</button></div><p class="hint">?????穿??綜垮??綜竣?琿??????蝞赤????????????甄擗???/p>
+    <section class="section"><div class="section-title">??堆??</div><div class="chip-row"><button data-prop="tree">?????寥</button><button data-prop="flower">??????</button><button data-prop="rock">?????</button><button id="deletePropBtn" class="danger">??畸???</button></div><p class="hint" id="propHint">?鞊???麾?綽?????嚗賃??菜捕??閰?????麾????????</p></section>
+    <section class="section"><div class="section-title">?豰??麾??祆??????</div><div class="chip-row"><button data-sea="buoy">?? ??寧</button><button data-sea="reef">?????</button><button id="deleteSeaBtn" class="danger">??畸??豰??麾</button></div>
+      <div class="two"><div class="field"><label for="linkFrom">?</label><select id="linkFrom"></select></div><div class="field"><label for="linkTo">?荒?</label><select id="linkTo"></select></div></div>
+      <div class="row"><select id="linkType"><option value="bridge">?? ???</option><option value="boat">???撖∴????</option><option value="airship">?謆???????</option></select><button id="addLinkBtn" class="small">???梁?????</button></div><p class="hint">?????穿??綜垮??綜竣?琿??????蝞赤????????????甄擗</p>
     </section>
-    <section class="section"><div class="section-title">?蹇??蹓颱??????蝑?/div>
-      <div class="two"><div class="field"><label for="timeSelect">?蹇</label><select id="timeSelect"><option value="morning">?謒?/option><option value="noon">???</option><option value="night">?謍?</option></select></div><div class="field"><label for="weatherSelect">?剜???/label><select id="weatherSelect"><option value="clear">?皜訾?</option><option value="rain">?謆?/option><option value="fog">?謓?/option><option value="snow">?謆?/option></select></div></div>
+    <section class="section"><div class="section-title">?蹇??蹓颱??????蝑</div>
+      <div class="two"><div class="field"><label for="timeSelect">?蹇</label><select id="timeSelect"><option value="morning">?謒</option><option value="noon">???</option><option value="night">?謍?</option></select></div><div class="field"><label for="weatherSelect">?剜</label><select id="weatherSelect"><option value="clear">?皜訾?</option><option value="rain">?謆</option><option value="fog">?謓</option><option value="snow">?謆</option></select></div></div>
       <div class="field"><label for="waveSpeed">??蝑?賹撞 <span id="waveSpeedText"></span></label><input id="waveSpeed" type="range" min="0" max="2.5" step="0.1"></div><div class="field"><label for="waveHeight">??蝑?謢嗆撞 <span id="waveHeightText"></span></label><input id="waveHeight" type="range" min="0" max="1.2" step="0.05"></div>
     </section>
-    <div class="status" id="status">?謘踐??蹓賣???蹓??澗????怏蹎???結????蹓嗽?/div>
+    <div class="status" id="status">?謘踐??蹓賣???蹓??澗????怏蹎???結????蹓嗽</div>
   </aside>
   <div class="radar" id="radar"><canvas id="radarCanvas" width="328" height="328" aria-label="??憌脤??謓??></canvas><span class="radar-label">???????擏??閰券???????</span></div>
   <div class="tour-banner" id="tourBanner">?????謓剜?????span id="tourName"></span></div>
-  <article class="info-card" id="infoCard"><h2 id="cardTitle"></h2><p id="cardDescription"></p><iframe class="site-frame" id="siteFrame" title="?祈???寞????" loading="eager" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe><div class="frame-notice" id="frameNotice" hidden></div><div class="info-actions"><a id="cardLink" class="primary" target="_blank" rel="noopener noreferrer">????堆?株?? ??/a><button id="closeCard" class="small">?謚?</button></div></article>
+  <article class="info-card" id="infoCard"><h2 id="cardTitle"></h2><p id="cardDescription"></p><iframe class="site-frame" id="siteFrame" title="?祈???寞????" loading="eager" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe><div class="frame-notice" id="frameNotice" hidden></div><div class="info-actions"><a id="cardLink" class="primary" target="_blank" rel="noopener noreferrer">????堆?株?? </a><button id="closeCard" class="small">?謚?</button></div></article>
   <div class="toast" id="toast"></div>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
   <script type="module">
