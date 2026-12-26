@@ -14,14 +14,14 @@
   </style>
 </head>
 <body class="mode-edit">
-  <div id="world" aria-label="3D 海洋與七座六角島嶼"><canvas data-engine="three.js r169" width="1561" height="883" style="display: block; width: 1041px; height: 589px; touch-action: none;"></canvas></div>
+  <div id="world" aria-label="3D 海洋與七座六角島嶼"><canvas data-engine="three.js r169" width="1561" height="799" style="display: block; width: 1041px; height: 533px; touch-action: none;"></canvas></div>
   <header class="topbar">
     <div class="brand"><div class="brand-mark">✦</div><div><strong>七島海域</strong><small>3D 個人首頁・互動島嶼編輯器</small></div></div>
     <button id="modeBtn" class="primary">👁 訪客預覽</button>
-    <button id="tourBtn" class="primary">🎬 環島導覽</button>
-    <button id="sailBtn" class="">⛵ 自由航海</button>
-    <button id="audioBtn">🔊 音效開</button>
-    <label class="select"><select id="styleSelect" aria-label="世界風格">lowpoly</select></label>
+    <button id="tourBtn">🎬 環島導覽</button>
+    <button id="sailBtn">⛵ 自由航海</button>
+    <button id="audioBtn">🔇 音效關</button>
+    <label class="select"><select id="styleSelect" aria-label="世界風格"><option value="lowpoly">🌿 低多邊形</option><option value="cyber">🌌 賽博霓虹</option><option value="pastel">🧚 粉彩童話</option></select></label>
     <button id="saveBtn" class="edit-only">💾 存檔</button>
     <button id="exportBtn" class="edit-only">⬇ 匯出 HTML</button>
   </header>
@@ -35,12 +35,12 @@
       <div class="field"><label for="islandDescription">簡介</label><textarea id="islandDescription" maxlength="220"></textarea></div>
       <div class="field"><label for="islandUrl">連結網址</label><input id="islandUrl" type="url" placeholder="https://"></div>
       <div class="two"><div class="field"><label for="islandX">位置 X</label><input id="islandX" type="number" step="0.5"></div><div class="field"><label for="islandZ">位置 Z</label><input id="islandZ" type="number" step="0.5"></div></div>
-      <div class="two"><div class="field"><label for="islandScale">島嶼大小 <span id="islandScaleText"></span></label><input id="islandScale" type="range" min="0.65" max="1.65" step="0.05"></div><div class="field"><label for="islandColor">島嶼顏色</label><input id="islandColor" type="color"></div></div>
+      <div class="two"><div class="field"><label for="islandScale">島嶼大小 <span id="islandScaleText">1.18</span></label><input id="islandScale" type="range" min="0.65" max="1.65" step="0.05"></div><div class="field"><label for="islandColor">島嶼顏色</label><input id="islandColor" type="color"></div></div>
     </section>
     <section class="section"><div class="section-title">主題建築編輯</div>
       <div class="field"><label for="buildingType">建築形狀</label><select id="buildingType"><option value="house">海島宅邸</option><option value="civic">典雅會館</option><option value="tower">金融高塔</option><option value="lighthouse">燈塔</option><option value="pagoda">六角樓閣</option><option value="dome">穹頂銀行</option></select></div>
-      <div class="two"><div class="field"><label for="buildingScale">建築大小 <span id="buildingScaleText"></span></label><input id="buildingScale" type="range" min="0.55" max="2" step="0.05"></div><div class="field"><label for="buildingColor">建築顏色</label><input id="buildingColor" type="color"></div></div>
-      <div class="two"><div class="field"><label for="buildingRotation">方向 <span id="buildingRotationText"></span></label><input id="buildingRotation" type="range" min="0" max="6.28" step="0.05"></div><div class="field"><label for="buildingX">建築 X</label><input id="buildingX" type="number" step="0.25"></div></div>
+      <div class="two"><div class="field"><label for="buildingScale">建築大小 <span id="buildingScaleText">1.08</span></label><input id="buildingScale" type="range" min="0.55" max="2" step="0.05"></div><div class="field"><label for="buildingColor">建築顏色</label><input id="buildingColor" type="color"></div></div>
+      <div class="two"><div class="field"><label for="buildingRotation">方向 <span id="buildingRotationText">11°</span></label><input id="buildingRotation" type="range" min="0" max="6.28" step="0.05"></div><div class="field"><label for="buildingX">建築 X</label><input id="buildingX" type="number" step="0.25"></div></div>
       <div class="field"><label for="buildingZ">建築 Z</label><input id="buildingZ" type="number" step="0.25"></div>
     </section>
     <section class="section"><div class="section-title">自然景物</div><div class="chip-row"><button data-prop="tree">🌲 放樹</button><button data-prop="flower">🌸 放花</button><button data-prop="rock">🪨 放岩石</button><button id="deletePropBtn" class="danger">刪除景物</button></div><p class="hint" id="propHint">選擇物件後點擊島面放置；選取島上物件可拖曳移動。</p></section>
@@ -49,15 +49,15 @@
       <div class="row"><select id="linkType"><option value="bridge">🌉 橋樑</option><option value="boat">⛵ 船舶航線</option><option value="airship">🛩 飛船航線</option></select><button id="addLinkBtn" class="small">＋ 建立連線</button></div><p class="hint">橋樑連接島邊；小船走海面直航，飛船經主島上空往返。</p>
     </section>
     <section class="section"><div class="section-title">時間、天氣與海浪</div>
-      <div class="two"><div class="field"><label for="timeSelect">時段</label><select id="timeSelect">noon</select></div><div class="field"><label for="weatherSelect">天氣</label><select id="weatherSelect">clear</select></div></div>
+      <div class="two"><div class="field"><label for="timeSelect">時段</label><select id="timeSelect"><option value="morning">清晨</option><option value="noon">中午</option><option value="night">晚上</option></select></div><div class="field"><label for="weatherSelect">天氣</label><select id="weatherSelect"><option value="clear">晴天</option><option value="rain">下雨</option><option value="fog">起霧</option><option value="snow">下雪</option></select></div></div>
       <div class="field"><label for="waveSpeed">海浪速度 <span id="waveSpeedText">1.0×</span></label><input id="waveSpeed" type="range" min="0" max="2.5" step="0.1"></div><div class="field"><label for="waveHeight">海浪高度 <span id="waveHeightText">0.35</span></label><input id="waveHeight" type="range" min="0" max="1.2" step="0.05"></div>
     </section>
-    <div class="status" id="status">編輯模式已開啟</div>
+    <div class="status" id="status">拖曳、編輯、存檔，打造你的海上首頁。</div>
   </aside>
   <div class="radar" id="radar"><canvas id="radarCanvas" width="328" height="328" aria-label="島嶼位置小地圖"></canvas><span class="radar-label">海域雷達・點選島嶼可前往</span></div>
-  <div class="tour-banner visible" id="tourBanner">🎬 正在巡覽：<span id="tourName">華泰銀行</span></div>
-  <article class="info-card" id="infoCard"><h2 id="cardTitle">華泰銀行</h2><p id="cardDescription">華泰銀行個人金融與在地銀行服務。</p><iframe class="site-frame" id="siteFrame" title="網站內容預覽" loading="eager" referrerpolicy="strict-origin-when-cross-origin" hidden=""></iframe><div class="frame-notice" id="frameNotice">這個網站設定了禁止其他網站內嵌的安全限制，因此無法在 3D 頁面裡直接顯示。請按「開啟完整網頁」在新分頁查看原站內容。</div><div class="info-actions"><a id="cardLink" class="primary" target="_blank" rel="noopener noreferrer" href="https://www.hwataibank.com.tw/" style="pointer-events: auto; opacity: 1;">開啟完整網頁 ↗</a><button id="closeCard" class="small">關閉</button></div></article>
-  <div class="toast" id="toast">編輯模式已開啟</div>
+  <div class="tour-banner" id="tourBanner">🎬 正在巡覽：<span id="tourName"></span></div>
+  <article class="info-card" id="infoCard"><h2 id="cardTitle"></h2><p id="cardDescription"></p><iframe class="site-frame" id="siteFrame" title="網站內容預覽" loading="eager" referrerpolicy="strict-origin-when-cross-origin" hidden=""></iframe><div class="frame-notice" id="frameNotice" hidden=""></div><div class="info-actions"><a id="cardLink" class="primary" target="_blank" rel="noopener noreferrer">開啟完整網頁 ↗</a><button id="closeCard" class="small">關閉</button></div></article>
+  <div class="toast" id="toast"></div>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
   <script type="module">
     import * as THREE from 'three';
@@ -83,7 +83,88 @@
         "z": 0,
         "color": "#b96742"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798261526524",
+          "type": "tree",
+          "x": -2.1,
+          "z": 0.01,
+          "scale": 1,
+          "rot": 3.137313072229363
+        },
+        {
+          "id": "prop-1798263254404",
+          "type": "tree",
+          "x": 3.67,
+          "z": 0.92,
+          "scale": 1,
+          "rot": 3.1205136013874797
+        },
+        {
+          "id": "prop-1798263363206",
+          "type": "tree",
+          "x": 3.67,
+          "z": 0.92,
+          "scale": 1,
+          "rot": 3.8372290012822194
+        },
+        {
+          "id": "prop-1798263934844",
+          "type": "flower",
+          "x": 3.67,
+          "z": 0.92,
+          "scale": 1,
+          "rot": 4.3415146793778705
+        },
+        {
+          "id": "prop-1798263936862",
+          "type": "rock",
+          "x": 3.67,
+          "z": 0.92,
+          "scale": 1,
+          "rot": 0.8920098640106907
+        },
+        {
+          "id": "prop-1798264113513",
+          "type": "rock",
+          "x": 3.67,
+          "z": 0.92,
+          "scale": 1,
+          "rot": 2.528071366852664
+        },
+        {
+          "id": "prop-1798264138273",
+          "type": "flower",
+          "x": 3.67,
+          "z": 0.92,
+          "scale": 1,
+          "rot": 5.201458162864132
+        },
+        {
+          "id": "prop-1798292150852",
+          "type": "tree",
+          "x": -1.94,
+          "z": -3.24,
+          "scale": 1,
+          "rot": 4.644655002362645
+        },
+        {
+          "id": "prop-1798292155386",
+          "type": "flower",
+          "x": 1.37,
+          "z": -3.52,
+          "scale": 1,
+          "rot": 5.669711733351625
+        },
+        {
+          "id": "prop-1798292159231",
+          "type": "flower",
+          "x": 1.56,
+          "z": -3.44,
+          "scale": 1,
+          "rot": 3.407431361205268
+        }
+      ]
     },
     {
       "id": "fsc",
@@ -102,7 +183,40 @@
         "z": 0,
         "color": "#d7e2df"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798292306332",
+          "type": "flower",
+          "x": -3.72,
+          "z": -0.64,
+          "scale": 1,
+          "rot": 5.698935231965545
+        },
+        {
+          "id": "prop-1798292310838",
+          "type": "flower",
+          "x": -0.63,
+          "z": -3.73,
+          "scale": 1,
+          "rot": 0.01237647953109208
+        },
+        {
+          "id": "prop-1798292316289",
+          "type": "tree",
+          "x": 3.78,
+          "z": 0.09,
+          "scale": 1,
+          "rot": 3.6003927662956254
+        },
+        {
+          "id": "prop-1798292327247",
+          "type": "tree",
+          "x": -3.23,
+          "z": -1.96,
+          "scale": 1,
+          "rot": 6.012112187796774
+        }
+      ]
     },
     {
       "id": "bot",
@@ -121,7 +235,40 @@
         "z": 0,
         "color": "#e7dfb6"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798292239056",
+          "type": "tree",
+          "x": 0.31,
+          "z": -2.47,
+          "scale": 1,
+          "rot": 0.22745568353802367
+        },
+        {
+          "id": "prop-1798292242548",
+          "type": "rock",
+          "x": 1.09,
+          "z": 3,
+          "scale": 1,
+          "rot": 1.3538131213496407
+        },
+        {
+          "id": "prop-1798292245852",
+          "type": "flower",
+          "x": 2.77,
+          "z": -1.22,
+          "scale": 1,
+          "rot": 5.233434003547949
+        },
+        {
+          "id": "prop-1798292251800",
+          "type": "flower",
+          "x": 3.74,
+          "z": 0.53,
+          "scale": 1,
+          "rot": 1.5711694777523788
+        }
+      ]
     },
     {
       "id": "ctbc",
@@ -140,7 +287,48 @@
         "z": 0,
         "color": "#d6eef0"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798292261013",
+          "type": "flower",
+          "x": -1.69,
+          "z": 1.62,
+          "scale": 1,
+          "rot": 5.099613173048355
+        },
+        {
+          "id": "prop-1798292263664",
+          "type": "flower",
+          "x": 2.23,
+          "z": 1.18,
+          "scale": 1,
+          "rot": 2.372468267798309
+        },
+        {
+          "id": "prop-1798292266529",
+          "type": "flower",
+          "x": 2.94,
+          "z": -1.71,
+          "scale": 1,
+          "rot": 5.475315333890139
+        },
+        {
+          "id": "prop-1798292270254",
+          "type": "tree",
+          "x": -1.6454688096944705,
+          "z": -0.57180661965334,
+          "scale": 1,
+          "rot": 2.3781570993973236
+        },
+        {
+          "id": "prop-1798292274531",
+          "type": "flower",
+          "x": -0.16,
+          "z": 2.94,
+          "scale": 1,
+          "rot": 5.046954503413517
+        }
+      ]
     },
     {
       "id": "taishin",
@@ -159,7 +347,24 @@
         "z": 0,
         "color": "#e6e8eb"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798292195080",
+          "type": "tree",
+          "x": -0.6,
+          "z": -2.93,
+          "scale": 1,
+          "rot": 1.1127469177745695
+        },
+        {
+          "id": "prop-1798292201533",
+          "type": "flower",
+          "x": 3.29,
+          "z": -1.85,
+          "scale": 1,
+          "rot": 2.466412391008323
+        }
+      ]
     },
     {
       "id": "mega",
@@ -178,7 +383,32 @@
         "z": 0,
         "color": "#f3d48a"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798292177118",
+          "type": "flower",
+          "x": -2.06,
+          "z": 2.85,
+          "scale": 1,
+          "rot": 2.541324276924166
+        },
+        {
+          "id": "prop-1798292183283",
+          "type": "rock",
+          "x": -3.71,
+          "z": 0.71,
+          "scale": 1,
+          "rot": 5.854840463888448
+        },
+        {
+          "id": "prop-1798292333748",
+          "type": "tree",
+          "x": -0.62,
+          "z": -2.58,
+          "scale": 1,
+          "rot": 4.8310545211676565
+        }
+      ]
     },
     {
       "id": "hwata",
@@ -197,15 +427,72 @@
         "z": 0,
         "color": "#d46d46"
       },
-      "props": []
+      "props": [
+        {
+          "id": "prop-1798292209898",
+          "type": "flower",
+          "x": 1.41,
+          "z": -3.14,
+          "scale": 1,
+          "rot": 0.4583379542646923
+        },
+        {
+          "id": "prop-1798292214697",
+          "type": "rock",
+          "x": -2.89,
+          "z": 2.3,
+          "scale": 1,
+          "rot": 2.4059521540087694
+        },
+        {
+          "id": "prop-1798292217900",
+          "type": "tree",
+          "x": -1.07,
+          "z": -1.83,
+          "scale": 1,
+          "rot": 6.150583464773373
+        },
+        {
+          "id": "prop-1798292230799",
+          "type": "flower",
+          "x": 0.08,
+          "z": 3.78,
+          "scale": 1,
+          "rot": 0.43190235789391473
+        },
+        {
+          "id": "prop-1798292291146",
+          "type": "flower",
+          "x": 2,
+          "z": 3.21,
+          "scale": 1,
+          "rot": 4.134855640573041
+        },
+        {
+          "id": "prop-1798292294817",
+          "type": "flower",
+          "x": 2.46,
+          "z": 2.87,
+          "scale": 1,
+          "rot": 4.329435989117016
+        },
+        {
+          "id": "prop-1798292298248",
+          "type": "flower",
+          "x": 1.69,
+          "z": 3.38,
+          "scale": 1,
+          "rot": 4.867292935281542
+        }
+      ]
     }
   ],
   "seaProps": [
     {
       "id": "buoy-a",
       "type": "buoy",
-      "x": 5,
-      "z": 7,
+      "x": 15.129982990205711,
+      "z": 15.147033269172695,
       "scale": 1,
       "rot": 0
     },
@@ -216,6 +503,198 @@
       "z": -7,
       "scale": 1,
       "rot": 0.3
+    },
+    {
+      "id": "sea-1798292339829",
+      "type": "buoy",
+      "x": -27.32,
+      "z": -11.11,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798292343086",
+      "type": "reef",
+      "x": 24.2,
+      "z": -52.13,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798292347346",
+      "type": "reef",
+      "x": 12.95,
+      "z": -51.6,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798292349514",
+      "type": "reef",
+      "x": -4.68,
+      "z": -45.42,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798292352430",
+      "type": "reef",
+      "x": -5.24,
+      "z": -39.51,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798292356346",
+      "type": "buoy",
+      "x": 14.19,
+      "z": -45.5,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798292359703",
+      "type": "buoy",
+      "x": -2.93,
+      "z": -25.86,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295549550",
+      "type": "reef",
+      "x": -20.29,
+      "z": 51.28,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295552622",
+      "type": "reef",
+      "x": -19.06,
+      "z": 59.53,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295554875",
+      "type": "reef",
+      "x": -4.26,
+      "z": 49.29,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295557452",
+      "type": "reef",
+      "x": 6.8,
+      "z": 35.96,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295561020",
+      "type": "buoy",
+      "x": -8.54,
+      "z": 41.87,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295573482",
+      "type": "reef",
+      "x": -67.97,
+      "z": 14.99,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295577402",
+      "type": "reef",
+      "x": -67.72,
+      "z": 23.46,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295580105",
+      "type": "reef",
+      "x": -66.95,
+      "z": 2.67,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295599824",
+      "type": "buoy",
+      "x": -55.83,
+      "z": 20.6,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295605170",
+      "type": "buoy",
+      "x": -44.55,
+      "z": 16.35,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798295610902",
+      "type": "buoy",
+      "x": 16.170107598420536,
+      "z": -15.872028013971935,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798299235194",
+      "type": "buoy",
+      "x": -7.86,
+      "z": 24.83,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798299239465",
+      "type": "buoy",
+      "x": -40.43,
+      "z": -2.44,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798299245828",
+      "type": "reef",
+      "x": -63.42,
+      "z": -30.8,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798299248777",
+      "type": "reef",
+      "x": -62.96,
+      "z": -45.98,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798299258377",
+      "type": "reef",
+      "x": -52.84,
+      "z": -16.6,
+      "scale": 1,
+      "rot": 0
+    },
+    {
+      "id": "sea-1798299262910",
+      "type": "reef",
+      "x": -39.51,
+      "z": -65.25,
+      "scale": 1,
+      "rot": 0
     }
   ],
   "links": [
@@ -254,11 +733,23 @@
       "from": "home",
       "to": "hwata",
       "type": "bridge"
+    },
+    {
+      "id": "link-1798299553496",
+      "from": "fsc",
+      "to": "hwata",
+      "type": "boat"
+    },
+    {
+      "id": "link-1798299625881",
+      "from": "fsc",
+      "to": "hwata",
+      "type": "airship"
     }
   ],
   "env": {
-    "time": "noon",
-    "weather": "clear",
+    "time": "morning",
+    "weather": "snow",
     "style": "lowpoly",
     "waveSpeed": 1,
     "waveHeight": 0.35,
@@ -266,7 +757,7 @@
   }
 };
     const SAVE_KEY = 'randyhat-seven-islands-v12';
-    const GRASS_Y = 1.72, ISLAND_R = 5.25;
+    const GRASS_Y = 1.72, GRASS_SURFACE_Y = 2.055, ISLAND_R = 5.25;
     const DEFAULT_ISLANDS = [
       {id:'home',title:'我的首頁｜主島',description:'個人首頁入口。從這座海上主島出發，探索我的世界與作品。',url:'https://randyhat.github.io/https-randyhat.github.io-chen-nianzu-profile-/#home',x:-7,z:0,scale:1.18,color:'#e9a83e',building:{type:'house',scale:1.08,rotation:.2,x:0,z:0,color:'#b96742'},props:[]},
       {id:'fsc',title:'金管會',description:'金融監督管理委員會官方資訊與金融監理服務。',url:'https://www.fsc.gov.tw/ch/index.jsp',x:13,z:0,scale:.92,color:'#42b9cc',building:{type:'civic',scale:1.04,rotation:0,x:0,z:0,color:'#d7e2df'},props:[]},
@@ -326,7 +817,7 @@
       else {for(let n=0;n<3;n++){const s=1-n*.18;const base=new THREE.Mesh(new THREE.ConeGeometry(2.9*s,1.35,6),n===2?roof:stone);base.position.y=.72+n*1.25;base.castShadow=true;g.add(base);box(g,1.6*s,.28,1.6*s,'#f0dca9',0,.3+n*1.25,0);if(n===2){const w=box(g,.6,.7,.12,'#ffe8a1',0,2.7,1.25,{emissive:0xffcf6a,emissiveIntensity:.1});windows.push(w);}}}
       g.userData.windows=windows;g.userData.islandId=island.id;return g;
     }
-    function makeProp(prop){const g=new THREE.Group();g.position.set(prop.x,GRASS_Y+.05,prop.z);g.rotation.y=prop.rot||0;g.scale.setScalar(prop.scale||1);g.userData.propId=prop.id;g.userData.isNatureProp=true;
+    function makeProp(prop){const g=new THREE.Group();g.position.set(prop.x,GRASS_SURFACE_Y,prop.z);g.rotation.y=prop.rot||0;g.scale.setScalar(prop.scale||1);g.userData.propId=prop.id;g.userData.isNatureProp=true;
       if(prop.type==='tree'){cylinder(g,.16,.24,1.35,'#77543a',0,.68,0,6);for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(1.12-i*.16,1.55,7),mat(['#2f8c69','#3ca878','#58bd83'][i],.85));c.position.y=1.35+i*.62;c.castShadow=true;g.add(c);}}
       else if(prop.type==='flower'){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const stem=cylinder(g,.035,.035,.7,'#438c55',Math.cos(a)*.24,.35,Math.sin(a)*.24,5);const p=new THREE.Mesh(new THREE.SphereGeometry(.14,6,5),mat(['#ff91b4','#ffd166','#bda2ff'][i%3],.5));p.position.set(Math.cos(a)*.24,.72,Math.sin(a)*.24);g.add(p);}const center=new THREE.Mesh(new THREE.SphereGeometry(.18,6,5),mat('#f8d56b'));center.position.y=.76;g.add(center);}
       else{const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.72,0),mat('#708994',.92));rock.scale.set(1.35,.75,1.05);rock.position.y=.45;rock.castShadow=true;g.add(rock);}g.traverse(o=>{o.userData.propId=prop.id;o.userData.isNatureProp=true;});return g;}
@@ -385,7 +876,7 @@
     function updateBuildingNight(){const night=state.env.time==='night';for(const root of islandGroups.values()){const b=root.userData.building;if(!b)continue;b.traverse(o=>{if(o.material?.emissive){o.material.emissiveIntensity=night?1.4:.12;}});const beacon=b.getObjectByName('beacon');if(beacon){beacon.visible=night;beacon.rotation.y=performance.now()*.0004;}}fireflyGroup.visible=night;}
     const timeLooks={morning:{bg:0x8ab9c6,fog:0x8ab9c6,hemi:1.6,sun:2.6,sunColor:0xffd09a,sea:0x338397},noon:{bg:0x5d9eb8,fog:0x5d9eb8,hemi:1.75,sun:2.55,sunColor:0xfff0cf,sea:0x147b94},night:{bg:0x06111e,fog:0x06111e,hemi:.55,sun:.35,sunColor:0x78b7ff,sea:0x07334b}};
     const styles={lowpoly:{sea:0x147b94,sky:0x5d9eb8,exposure:1.12,accent:'#67e8d2'},cyber:{sea:0x111b58,sky:0x150d34,exposure:1.42,accent:'#e65bff'},pastel:{sea:0x5aafbb,sky:0xa8d8df,exposure:1.05,accent:'#ff9ecf'}};
-    function applyEnvironment(){const env=state.env,look=timeLooks[env.time]||timeLooks.noon,style=styles[env.style]||styles.lowpoly,baseSky=new THREE.Color(style.sky);if(env.time==='morning')baseSky.lerp(new THREE.Color(look.bg),.5);const sky=env.time==='night'?look.bg:baseSky;scene.background=new THREE.Color(sky);scene.fog=new THREE.FogExp2(env.weather==='fog'?0x9bb5bd:sky,env.weather==='fog'?.028:.0065);seaMaterial.color.set(env.time==='night'?look.sea:style.sea);seaMaterial.emissive=new THREE.Color(env.style==='cyber'?0x081243:0x000000);seaMaterial.emissiveIntensity=env.style==='cyber'?.7:0;sun.intensity=look.sun;sun.color.set(look.sunColor);scene.children.find(x=>x.isHemisphereLight).intensity=look.hemi;renderer.toneMappingExposure=style.exposure;document.documentElement.style.setProperty('--accent',style.accent);for(const root of islandGroups.values())root.traverse(o=>{if(o.isMesh&&o.material){if(env.style==='cyber'){o.material.emissive=new THREE.Color(0x17276b);o.material.emissiveIntensity=Math.max(o.material.emissiveIntensity||0,.18);o.material.metalness=.35;}else if(env.style==='pastel'){o.material.color.lerp(new THREE.Color('#ffe2ee'),.12);o.material.metalness=0;o.material.roughness=.82;}}});weatherPoints.visible=env.weather==='rain'||env.weather==='snow';weatherMat.color.set(env.weather==='snow'?0xffffff:0xbbefff);weatherMat.size=env.weather==='snow'?.24:.12;weatherMat.opacity=env.weather==='snow'?.8:.62;updateBuildingNight();updateAudio();}
+    function applyEnvironment(){const env=state.env,look=timeLooks[env.time]||timeLooks.noon,style=styles[env.style]||styles.lowpoly,baseSky=new THREE.Color(style.sky);if(env.time==='morning')baseSky.lerp(new THREE.Color(look.bg),.5);const sky=env.time==='night'?look.bg:baseSky;scene.background=new THREE.Color(sky);scene.fog=new THREE.FogExp2(env.weather==='fog'?0x9bb5bd:sky,env.weather==='fog'?.028:.0065);seaMaterial.color.set(env.time==='night'?look.sea:style.sea);seaMaterial.emissive.set(env.style==='cyber'?0x081243:0x000000);seaMaterial.emissiveIntensity=env.style==='cyber'?.7:0;sun.intensity=look.sun;sun.color.set(look.sunColor);scene.children.find(x=>x.isHemisphereLight).intensity=look.hemi;renderer.toneMappingExposure=style.exposure;document.documentElement.style.setProperty('--accent',style.accent);for(const root of islandGroups.values())root.traverse(o=>{if(o.isMesh&&o.material){const m=o.material;if(m.emissive&&m.userData.environmentBaseEmissive===undefined){m.userData.environmentBaseEmissive=m.emissive.getHex();m.userData.environmentBaseEmissiveIntensity=m.emissiveIntensity??0;}if(m.emissive){m.emissive.setHex(env.style==='cyber'?0x17276b:m.userData.environmentBaseEmissive);m.emissiveIntensity=env.style==='cyber'?Math.max(m.userData.environmentBaseEmissiveIntensity,.18):m.userData.environmentBaseEmissiveIntensity;}if(m.color&&m.userData.environmentBaseColor===undefined){m.userData.environmentBaseColor=m.color.getHex();m.userData.environmentBaseMetalness=m.metalness??0;m.userData.environmentBaseRoughness=m.roughness??.72;}if(m.color){m.color.setHex(m.userData.environmentBaseColor);if(env.style==='pastel')m.color.lerp(new THREE.Color('#ffe2ee'),.12);if(env.style==='cyber')m.color.lerp(new THREE.Color('#756dff'),.08);}if(m.isMeshStandardMaterial){m.metalness=env.style==='cyber'?.35:env.style==='pastel'?0:m.userData.environmentBaseMetalness;m.roughness=env.style==='pastel'?.82:m.userData.environmentBaseRoughness;}}});weatherPoints.visible=env.weather==='rain'||env.weather==='snow';weatherMat.color.set(env.weather==='snow'?0xffffff:0xbbefff);weatherMat.size=env.weather==='snow'?.24:.12;weatherMat.opacity=env.weather==='snow'?.8:.62;updateBuildingNight();updateAudio();}
     function rayFromEvent(e){const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);}
     function targetIsland(obj){let o=obj;while(o&&!o.userData.islandId)o=o.parent;return o?.userData.islandId||null;}
     function canvasPoint(e,y=0){return raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-y),hit)?hit.clone():null;}
@@ -403,10 +894,12 @@
     function focusIsland(island){if(!island)return;selectedId=island.id;const target=new THREE.Vector3(island.x,2,island.z),offset=new THREE.Vector3(0,13,19);cameraTween={fromPos:camera.position.clone(),toPos:target.clone().add(offset),fromTarget:controls.target.clone(),toTarget:target,duration:1.25,elapsed:0};controls.enabled=true;setInfo(island);audioTone(520,.12,'sine',.04);drawRadar();}
     function switchMode(){if(document.body.classList.contains('mode-edit')){mode='visitor';document.body.classList.remove('mode-edit');document.body.classList.add('mode-visitor');document.getElementById('modeBtn').textContent='✎ 編輯模式';document.getElementById('infoCard').classList.remove('visible');setStatus('訪客預覽：點選島嶼查看介紹');}else{mode='edit';document.body.classList.remove('mode-visitor');document.body.classList.add('mode-edit');document.getElementById('modeBtn').textContent='👁 訪客預覽';document.getElementById('infoCard').classList.remove('visible');setStatus('編輯模式已開啟');}}
     function getIsland(){return state.islands.find(i=>i.id===selectedId)||state.islands[0];}
-    function syncUI(){const list=document.getElementById('islandList');list.replaceChildren();state.islands.forEach((i,n)=>{const b=document.createElement('button');b.className='island-item'+(i.id===selectedId?' active':'');const dot=document.createElement('span');dot.className='dot';dot.style.background=i.color;dot.style.color=i.color;const title=document.createElement('span');title.textContent=`${n+1}. ${i.title}`;b.append(dot,title);b.addEventListener('click',()=>selectIsland(i.id));list.append(b);});
+    function syncUI(){
+      const list=document.getElementById('islandList');list.replaceChildren();state.islands.forEach((i,n)=>{const b=document.createElement('button');b.className='island-item'+(i.id===selectedId?' active':'');const dot=document.createElement('span');dot.className='dot';dot.style.background=i.color;dot.style.color=i.color;const title=document.createElement('span');title.textContent=`${n+1}. ${i.title}`;b.append(dot,title);b.addEventListener('click',()=>selectIsland(i.id));list.append(b);});
       for(const id of ['linkFrom','linkTo']){const sel=document.getElementById(id),old=sel.value;sel.replaceChildren(...state.islands.map(i=>{const o=document.createElement('option');o.value=i.id;o.textContent=i.title;return o;}));if(state.islands.some(i=>i.id===old))sel.value=old;}
-      const i=getIsland();if(i){const set=(id,v)=>document.getElementById(id).value=v;set('islandTitle',i.title);set('islandDescription',i.description);set('islandUrl',i.url);set('islandX',i.x);set('islandZ',i.z);set('islandScale',i.scale);set('islandColor',i.color);set('islandScaleText',i.scale.toFixed(2));set('buildingType',i.building.type);set('buildingScale',i.building.scale);set('buildingScaleText',i.building.scale.toFixed(2));set('buildingColor',i.building.color);set('buildingRotation',i.building.rotation);set('buildingRotationText',`${Math.round(i.building.rotation*180/Math.PI)}°`);set('buildingX',i.building.x);set('buildingZ',i.building.z);}
-      set('timeSelect',state.env.time);set('weatherSelect',state.env.weather);set('styleSelect',state.env.style);set('waveSpeed',state.env.waveSpeed);set('waveSpeedText',`${Number(state.env.waveSpeed).toFixed(1)}×`);set('waveHeight',state.env.waveHeight);set('waveHeightText',Number(state.env.waveHeight).toFixed(2));document.getElementById('snapToggle').checked=Boolean(state.env.snap);updateHistoryButtons();}
+      const i=getIsland();if(i){const input=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};input('islandTitle',i.title);input('islandDescription',i.description);input('islandUrl',i.url);input('islandX',i.x);input('islandZ',i.z);input('islandScale',i.scale);input('islandColor',i.color);set('islandScaleText',i.scale.toFixed(2));input('buildingType',i.building.type);input('buildingScale',i.building.scale);set('buildingScaleText',i.building.scale.toFixed(2));input('buildingColor',i.building.color);input('buildingRotation',i.building.rotation);set('buildingRotationText',`${Math.round(i.building.rotation*180/Math.PI)}°`);input('buildingX',i.building.x);input('buildingZ',i.building.z);}
+      document.getElementById('timeSelect').value=state.env.time;document.getElementById('weatherSelect').value=state.env.weather;document.getElementById('styleSelect').value=state.env.style;document.getElementById('waveSpeed').value=state.env.waveSpeed;document.getElementById('waveHeight').value=state.env.waveHeight;set('waveSpeedText',`${Number(state.env.waveSpeed).toFixed(1)}×`);set('waveHeightText',Number(state.env.waveHeight).toFixed(2));document.getElementById('snapToggle').checked=Boolean(state.env.snap);updateHistoryButtons();
+    }
     function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
     function selectIsland(id){if(!state.islands.some(i=>i.id===id))return;selectedId=id;selectedPropId=null;selectedSeaId=null;syncUI();updateSelection();drawRadar();const i=getIsland();if(mode==='visitor')focusIsland(i);else{setInfo(i);setStatus(`正在編輯：${i.title}`);}}
     function updateSelection(){for(const [id,g] of islandGroups){const ring=g.getObjectByName('selectionRing'),hot=id===selectedId||id===hoveredId;if(ring){ring.material.opacity=hot?.95:.22;ring.scale.setScalar(hot?1.08:1);}g.position.y=id===hoveredId&&mode==='visitor'?.28:0;} }
@@ -436,11 +929,13 @@
     document.getElementById('audioBtn').addEventListener('click',async()=>{try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();const master=audioCtx.createGain();master.gain.value=.22;master.connect(audioCtx.destination);oceanGain=audioCtx.createGain();oceanGain.gain.value=0;oceanGain.connect(master);weatherGain=audioCtx.createGain();weatherGain.gain.value=0;weatherGain.connect(master);const n=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.25;const src=audioCtx.createBufferSource();src.buffer=n;src.loop=true;const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=380;src.connect(filter).connect(oceanGain);src.start();const rain=audioCtx.createBufferSource();rain.buffer=n;rain.loop=true;const high=audioCtx.createBiquadFilter();high.type='highpass';high.frequency.value=1200;rain.connect(high).connect(weatherGain);rain.start();}await audioCtx.resume();audioEnabled=!audioEnabled;document.getElementById('audioBtn').textContent=audioEnabled?'🔊 音效開':'🔇 音效關';updateAudio();if(audioEnabled)audioTone(420,.13,'sine',.04);}catch(e){showToast('瀏覽器無法啟用 Web Audio');}});
     function updateAudio(){if(!audioCtx)return;const now=audioCtx.currentTime; oceanGain.gain.setTargetAtTime(audioEnabled?.26:0,now,.25);weatherGain.gain.setTargetAtTime(audioEnabled&&state.env.weather==='rain'?.055:0,now,.25);}
     function audioTone(freq,duration=.1,type='sine',volume=.05){if(!audioEnabled||!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);osc.connect(gain).connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);}
-    function pointerDown(e){pointerStart={x:e.clientX,y:e.clientY};rayFromEvent(e);if(mode==='edit'&&placement?.startsWith('sea-')){const p=canvasPoint(e,0);if(p){pushAction();const type=placement.slice(4);const prop={id:'sea-'+Date.now(),type,x:+p.x.toFixed(2),z:+p.z.toFixed(2),scale:1,rot:0};state.seaProps.push(prop);selectedSeaId=prop.id;placement=null;rebuildSelected();audioTone(600,.1,'triangle');}return;}
-      const hits=raycaster.intersectObjects([...islandGroups.values(),seaPropsGroup],true);if(!hits.length)return;const seaHit=hits.find(h=>h.object.userData.seaProp);if(seaHit&&mode==='edit'){pushAction();selectedSeaId=seaHit.object.userData.seaId;selectedPropId=null;dragObject={kind:'sea',id:selectedSeaId};controls.enabled=false;return;}const id=targetIsland(hits[0].object);if(!id)return;const island=state.islands.find(i=>i.id===id);if(mode==='visitor'){hoveredId=id;updateSelection();focusIsland(island);return;}if(placement){const grassHit=hits.find(h=>h.object.userData.grass&&targetIsland(h.object)===selectedId);if(!grassHit){showToast('請在目前選取的島面放置景物');return;}pushAction();const i=getIsland(),dx=(grassHit.point.x-i.x)/i.scale,dz=(grassHit.point.z-i.z)/i.scale,r=Math.hypot(dx,dz),limit=ISLAND_R*.72;const prop={id:'prop-'+Date.now(),type:placement,x:+(dx*Math.min(1,limit/(r||1))).toFixed(2),z:+(dz*Math.min(1,limit/(r||1))).toFixed(2),scale:1,rot:Math.random()*6.28};i.props.push(prop);selectedPropId=prop.id;placement=null;rebuildSelected();audioTone(760,.1,'triangle');return;}
-      const propHit=hits.find(h=>h.object.userData.isNatureProp);if(propHit){pushAction();selectedId=id;selectedPropId=propHit.object.userData.propId;const i=getIsland(),p=i.props.find(x=>x.id===selectedPropId);if(p){dragObject={kind:'prop',id:p.id,islandId:i.id};controls.enabled=false;}syncUI();return;}selectIsland(id);
+    function pointerDown(e){
+      pointerStart={x:e.clientX,y:e.clientY};rayFromEvent(e);
+      if(mode==='edit'&&placement?.startsWith('sea-')){const p=canvasPoint(e,0);if(p){pushAction();const type=placement.slice(4);const prop={id:'sea-'+Date.now(),type,x:+p.x.toFixed(2),z:+p.z.toFixed(2),scale:1,rot:0};state.seaProps.push(prop);selectedSeaId=prop.id;placement=null;rebuildSelected();audioTone(600,.1,'triangle');}pointerStart=null;return;}
+      if(mode==='edit'&&placement){pointerStart=null;const i=state.islands.find(x=>x.id===selectedId)||getIsland();if(!i){showToast('請先選擇島嶼');return;}const surfaceHits=raycaster.intersectObjects([...islandGroups.values()],true),islandHit=surfaceHits.find(h=>targetIsland(h.object)===i.id),screenPoint=canvasPoint(e,GRASS_SURFACE_Y),p=islandHit?new THREE.Vector3(islandHit.point.x,GRASS_SURFACE_Y,islandHit.point.z):screenPoint;if(!p){showToast('請在島面放置景物');return;}let dx=(p.x-i.x)/i.scale,dz=(p.z-i.z)/i.scale;const r=Math.hypot(dx,dz),limit=ISLAND_R*.72;if(r>limit){dx*=limit/r;dz*=limit/r;}pushAction();const prop={id:'prop-'+Date.now(),type:placement,x:+dx.toFixed(2),z:+dz.toFixed(2),scale:1,rot:Math.random()*6.28};i.props.push(prop);selectedId=i.id;selectedPropId=prop.id;placement=null;document.getElementById('propHint').textContent='選擇物件後點擊島面放置；選取島上物件可拖曳移動。';rebuildSelected();audioTone(760,.1,'triangle');return;}
+      const hits=raycaster.intersectObjects([...islandGroups.values(),seaPropsGroup],true);if(!hits.length)return;const seaHit=hits.find(h=>h.object.userData.seaProp);if(seaHit&&mode==='edit'){pushAction();selectedSeaId=seaHit.object.userData.seaId;selectedPropId=null;dragObject={kind:'sea',id:selectedSeaId};controls.enabled=false;return;}const id=hits.map(h=>targetIsland(h.object)).find(Boolean);if(!id)return;const island=state.islands.find(i=>i.id===id);if(mode==='visitor'){hoveredId=id;updateSelection();focusIsland(island);return;}const propHit=hits.find(h=>h.object.userData.isNatureProp);if(propHit){pushAction();selectedId=id;selectedPropId=propHit.object.userData.propId;const i=getIsland(),p=i.props.find(x=>x.id===selectedPropId);if(p){dragObject={kind:'prop',id:p.id,islandId:i.id};controls.enabled=false;}syncUI();return;}selectIsland(id);
     }
-    function pointerMove(e){rayFromEvent(e);const hits=raycaster.intersectObjects([...islandGroups.values()],true);const id=hits.length?targetIsland(hits[0].object):null;if(id!==hoveredId){hoveredId=id;updateSelection();}if(!dragObject)return;const p=canvasPoint(e,dragObject.kind==='prop'?GRASS_Y:0);if(!p)return;if(dragObject.kind==='sea'){const s=state.seaProps.find(x=>x.id===dragObject.id);if(s){s.x=p.x;s.z=p.z;const g=seaPropsGroup.children.find(x=>x.userData.seaId===s.id);if(g){g.position.x=p.x;g.position.z=p.z;}}}else{const i=state.islands.find(x=>x.id===dragObject.islandId),prop=i?.props.find(x=>x.id===dragObject.id);if(i&&prop){prop.x=(p.x-i.x)/i.scale;prop.z=(p.z-i.z)/i.scale;const g=islandGroups.get(i.id)?.getObjectByName('');const obj=islandGroups.get(i.id)?.children.find(x=>x.userData.propId===prop.id);if(obj){obj.position.x=prop.x;obj.position.z=prop.z;}}}}
+    function pointerMove(e){rayFromEvent(e);const hits=raycaster.intersectObjects([...islandGroups.values()],true);const id=hits.length?targetIsland(hits[0].object):null;if(id!==hoveredId){hoveredId=id;updateSelection();}if(!dragObject)return;const p=canvasPoint(e,dragObject.kind==='prop'?GRASS_SURFACE_Y:0);if(!p)return;if(dragObject.kind==='sea'){const s=state.seaProps.find(x=>x.id===dragObject.id);if(s){s.x=p.x;s.z=p.z;const g=seaPropsGroup.children.find(x=>x.userData.seaId===s.id);if(g){g.position.x=p.x;g.position.z=p.z;}}}else{const i=state.islands.find(x=>x.id===dragObject.islandId),prop=i?.props.find(x=>x.id===dragObject.id);if(i&&prop){prop.x=(p.x-i.x)/i.scale;prop.z=(p.z-i.z)/i.scale;const g=islandGroups.get(i.id)?.getObjectByName('');const obj=islandGroups.get(i.id)?.children.find(x=>x.userData.propId===prop.id);if(obj){obj.position.x=prop.x;obj.position.z=prop.z;}}}}
     function pointerUp(e){if(dragObject){dragObject=null;controls.enabled=true;persist();return;}if(!pointerStart)return;const dist=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(dist>5)return;rayFromEvent(e);const hits=raycaster.intersectObjects([...islandGroups.values(),seaPropsGroup],true);if(!hits.length)return;const seaHit=hits.find(h=>h.object.userData.seaProp);if(seaHit&&mode==='edit'){selectedSeaId=seaHit.object.userData.seaId;showToast('已選取海面物件');return;}const id=targetIsland(hits[0].object);if(!id)return;const propHit=hits.find(h=>h.object.userData.isNatureProp);if(propHit&&mode==='edit'){selectedId=id;selectedPropId=propHit.object.userData.propId;return;}if(mode==='visitor')focusIsland(state.islands.find(i=>i.id===id));else selectIsland(id);}
     renderer.domElement.addEventListener('pointerdown',pointerDown);window.addEventListener('pointermove',pointerMove);window.addEventListener('pointerup',pointerUp);
     function drawRadar(){const canvas=document.getElementById('radarCanvas'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,range=34;ctx.clearRect(0,0,w,h);ctx.strokeStyle='rgba(156,216,229,.24)';ctx.lineWidth=1;for(const r of [52,105,157]){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();}ctx.strokeStyle='rgba(156,216,229,.12)';ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();for(const i of state.islands){const x=cx+i.x/range*145,y=cy+i.z/range*145;ctx.beginPath();ctx.fillStyle=i.id===selectedId?'#fff':i.color;ctx.shadowColor=i.color;ctx.shadowBlur=10;ctx.arc(x,y,i.id===selectedId?9:6,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#cce7ee';ctx.font='11px system-ui';ctx.fillText(i.title.slice(0,8),x+8,y+4);}ctx.strokeStyle='#f6e6b3';ctx.beginPath();const angle=Math.atan2(camera.position.x-controls.target.x,camera.position.z-controls.target.z);ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(angle)*26,cy+Math.cos(angle)*26);ctx.stroke();}
@@ -455,4 +950,4 @@
   </script>
 
 
-</body></html>
+</body><div id="codex-agent-overlay-root" data-codex-agent-overlay-root="true"></div></html>
