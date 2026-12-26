@@ -48,7 +48,7 @@
     <section class="section"><div class="section-title">自然景物</div><div class="chip-row"><button data-prop="tree">🌲 放樹</button><button data-prop="flower">🌸 放花</button><button data-prop="rock">🪨 放岩石</button><button id="deletePropBtn" class="danger">刪除景物</button></div><p class="hint" id="propHint">選擇物件後點擊島面放置；選取島上物件可拖曳移動。</p></section>
     <section class="section"><div class="section-title">海面物件與跨島連線</div><div class="chip-row"><button data-sea="buoy">🛟 放浮標</button><button data-sea="reef">🪸 放礁石</button><button id="deleteSeaBtn" class="danger">刪除海面物件</button></div>
       <div class="two"><div class="field"><label for="linkFrom">起點島</label><select id="linkFrom"></select></div><div class="field"><label for="linkTo">終點島</label><select id="linkTo"></select></div></div>
-      <div class="row"><select id="linkType"><option value="bridge">🌉 橋樑</option><option value="boat">⛵ 船舶航線</option><option value="airship">🛩 飛船航線</option></select><button id="addLinkBtn" class="small">＋ 建立連線</button></div><p class="hint">橋樑與航線會從六角島邊緣出發；航行載具會自動往返。</p>
+      <div class="row"><select id="linkType"><option value="bridge">🌉 橋樑</option><option value="boat">⛵ 船舶航線</option><option value="airship">🛩 飛船航線</option></select><button id="addLinkBtn" class="small">＋ 建立連線</button></div><p class="hint">橋樑連接島邊；小船走海面直航，飛船經主島上空往返。</p>
     </section>
     <section class="section"><div class="section-title">時間、天氣與海浪</div>
       <div class="two"><div class="field"><label for="timeSelect">時段</label><select id="timeSelect"><option value="morning">清晨</option><option value="noon">中午</option><option value="night">晚上</option></select></div><div class="field"><label for="weatherSelect">天氣</label><select id="weatherSelect"><option value="clear">晴天</option><option value="rain">下雨</option><option value="fog">起霧</option><option value="snow">下雪</option></select></div></div>
@@ -149,11 +149,35 @@
     function edgePoints(a,b,type){const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1,ux=dx/len,uz=dz/len,clearance=type==='bridge'?.28:.06;const ar=ISLAND_R*a.scale*.9+clearance,br=ISLAND_R*b.scale*.9+clearance,ay=type==='bridge'?2.055*a.scale+.28:.16,by=type==='bridge'?2.055*b.scale+.28:.16;return [new THREE.Vector3(a.x+ux*ar,ay,a.z+uz*ar),new THREE.Vector3(b.x-ux*br,by,b.z-uz*br)];}
     const vehicles=[];
     function tinyBoat(color='#fff2d5',air=false){const g=new THREE.Group();if(air){const hull=new THREE.Mesh(new THREE.SphereGeometry(.52,8,6),mat(color,.35,.1));hull.scale.set(1.5,.45,.7);g.add(hull);const fin=new THREE.Mesh(new THREE.ConeGeometry(.3,.7,5),mat('#ffca71'));fin.rotation.z=-Math.PI/2;fin.position.x=.75;g.add(fin);const balloon=new THREE.Mesh(new THREE.SphereGeometry(.32,8,5),mat('#f5a978'));balloon.position.y=.43;g.add(balloon);}else{const hull=new THREE.Mesh(new THREE.ConeGeometry(.65,1.6,5),mat(color,.55));hull.rotation.x=Math.PI/2;hull.rotation.z=Math.PI;hull.position.y=.12;g.add(hull);box(g,.48,.35,.45,'#dd7865',0,.37,0);}return g;}
-    function rebuildLinks(){linkGroups.clear();vehicles.length=0;state.links.forEach(link=>{const a=state.islands.find(x=>x.id===link.from),b=state.islands.find(x=>x.id===link.to);if(!a||!b)return;const [p1,p2]=edgePoints(a,b,link.type);const middleY=link.type==='bridge'?(p1.y+p2.y)/2+.42:.16;const curve=new THREE.CatmullRomCurve3([p1,new THREE.Vector3((p1.x+p2.x)/2,middleY,(p1.z+p2.z)/2),p2]);
-      if(link.type==='bridge'){const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.27,6,false),mat('#987a59'));tube.castShadow=true;linkGroups.add(tube);for(let t=.14;t<.9;t+=.16){const p=curve.getPoint(t),height=Math.max(.35,p.y-.28);cylinder(linkGroups,.18,.22,height,'#6d5848',p.x,height/2,p.z,6);}}
-      else{const line=new THREE.Mesh(new THREE.TubeGeometry(curve,35,.045,5,false),new THREE.MeshStandardMaterial({color:link.type==='airship'?0xf8cc72:0x77e3dc,emissive:link.type==='airship'?0x7d4212:0x105a62,emissiveIntensity:.6}));linkGroups.add(line);const v=tinyBoat(link.type==='airship'?'#ffe0a1':'#f4eee0',link.type==='airship');linkGroups.add(v);vehicles.push({mesh:v,curve,phase:Math.random(),air:link.type==='airship'});}
-    });}
-    function makeBird(i){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.ConeGeometry(.15,.72,5),mat('#f3f6e9'));body.rotation.x=Math.PI/2;g.add(body);for(const s of [-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(.65,.06,.2),mat('#ecf5ed'));wing.position.set(s*.34,0,0);wing.name='wing'+s;g.add(wing);}birdGroup.add(g);birds.push({mesh:g,phase:i*Math.PI/3,radius:19+i*2,speed:.12+i*.012,height:14+i%3});}
+    function rebuildLinks(){
+      linkGroups.clear();vehicles.length=0;
+      state.links.forEach(link=>{
+        const a=state.islands.find(x=>x.id===link.from),b=state.islands.find(x=>x.id===link.to);
+        if(!a||!b)return;
+        const [p1,p2]=edgePoints(a,b,link.type),midX=(p1.x+p2.x)/2,midZ=(p1.z+p2.z)/2;
+        let routePoints;
+        if(link.type==='bridge'){
+          routePoints=[p1,new THREE.Vector3(midX,(p1.y+p2.y)/2+.42,midZ),p2];
+        }else if(link.type==='airship'){
+          const home=state.islands.find(i=>i.id==='home'&&i.id!==link.from&&i.id!==link.to);
+          if(home){
+            const highY=2.055*home.scale+6.2;
+            routePoints=[p1,
+              new THREE.Vector3(p1.x+(home.x-p1.x)*.46,highY,p1.z+(home.z-p1.z)*.46),
+              new THREE.Vector3(home.x,highY+1.1,home.z),
+              new THREE.Vector3(home.x+(p2.x-home.x)*.46,highY,home.z+(p2.z-home.z)*.46),p2];
+          }else routePoints=[p1,new THREE.Vector3(midX,6.2,midZ),p2];
+        }else routePoints=[p1,new THREE.Vector3(midX,.16,midZ),p2];
+        const curve=new THREE.CatmullRomCurve3(routePoints,false,'centripetal');
+        if(link.type==='bridge'){
+          const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.27,6,false),mat('#987a59'));tube.castShadow=true;linkGroups.add(tube);
+          for(let t=.14;t<.9;t+=.16){const p=curve.getPoint(t),height=Math.max(.35,p.y-.28);cylinder(linkGroups,.18,.22,height,'#6d5848',p.x,height/2,p.z,6);}
+        }else{
+          const line=new THREE.Mesh(new THREE.TubeGeometry(curve,45,.045,5,false),new THREE.MeshStandardMaterial({color:link.type==='airship'?0xf8cc72:0x77e3dc,emissive:link.type==='airship'?0x7d4212:0x105a62,emissiveIntensity:.6}));
+          linkGroups.add(line);const v=tinyBoat(link.type==='airship'?'#ffe0a1':'#f4eee0',link.type==='airship');linkGroups.add(v);vehicles.push({mesh:v,curve,phase:Math.random(),air:link.type==='airship'});
+        }
+      });
+    }    function makeBird(i){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.ConeGeometry(.15,.72,5),mat('#f3f6e9'));body.rotation.x=Math.PI/2;g.add(body);for(const s of [-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(.65,.06,.2),mat('#ecf5ed'));wing.position.set(s*.34,0,0);wing.name='wing'+s;g.add(wing);}birdGroup.add(g);birds.push({mesh:g,phase:i*Math.PI/3,radius:19+i*2,speed:.12+i*.012,height:14+i%3});}
     for(let i=0;i<6;i++)makeBird(i);
     function buildFireflies(){fireflyGroup.clear();fireflies.length=0;for(let i=0;i<56;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.09,5,4),new THREE.MeshBasicMaterial({color:i%3?0xb5ff9c:0xffe88c}));const ang=Math.random()*Math.PI*2,r=7+Math.random()*28;m.position.set(Math.cos(ang)*r,2+Math.random()*5,Math.sin(ang)*r);fireflyGroup.add(m);fireflies.push({mesh:m,phase:Math.random()*6.28,speed:.5+Math.random()});}}
     buildFireflies();
