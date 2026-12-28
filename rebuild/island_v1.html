@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061827">
+  <title>七島海域｜3D 動態島 v1</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:#061827;color:#effaff}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden}
+    body{background:radial-gradient(ellipse at 50% 15%,#17445b,#061827 65%,#020812)}
+    #scene{position:fixed;inset:0}
+    .panel{position:fixed;left:20px;top:20px;max-width:min(360px,calc(100vw - 40px));padding:18px 20px;border:1px solid #8dd7e344;border-radius:18px;background:#071b2bd9;box-shadow:0 14px 45px #0006;backdrop-filter:blur(12px)}
+    h1{font-size:19px;margin:0 0 8px;letter-spacing:.04em}
+    p{font-size:13px;line-height:1.7;color:#b9d3df;margin:0}
+    .hint{margin-top:12px;padding-top:10px;border-top:1px solid #8dd7e322;color:#8fc8d7;font-size:12px}
+    .status{position:fixed;right:20px;bottom:18px;color:#9dc4d0;font-size:12px;background:#061827b8;padding:8px 12px;border:1px solid #8dd7e322;border-radius:999px}
+    #error{display:none;position:fixed;inset:auto 20px 60px 20px;padding:12px 15px;background:#572d38;color:#fff;border-radius:12px;font-size:13px}
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="scene" aria-label="七島海域 3D 場景"></div>
+  <section class="panel">
+    <h1>七島海域｜3D 動態島</h1>
+    <p>v1 基礎場景：建立海面、中央島嶼、沙灘、植被與小屋，作為後續版本的 3D 世界底座。</p>
+    <div class="hint">操作：按住滑鼠左鍵旋轉視角，滾輪縮放，右鍵平移。</div>
+  </section>
+  <div class="status">v1 · 基礎島嶼場景</div>
+  <div id="error" role="alert"></div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+    const host = document.querySelector('#scene');
+    const errorBox = document.querySelector('#error');
+    try {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#8bc6d8');
+      scene.fog = new THREE.Fog('#8bc6d8', 34, 95);
+
+      const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 180);
+      camera.position.set(13, 11, 17);
+
+      const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      host.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 1.4, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.055;
+      controls.minDistance = 8;
+      controls.maxDistance = 42;
+      controls.maxPolarAngle = Math.PI * 0.48;
+
+      scene.add(new THREE.HemisphereLight(0xdaf5ff, 0x31536a, 2.0));
+      const sun = new THREE.DirectionalLight(0xffedc4, 3.2);
+      sun.position.set(-8, 16, 9);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.camera.left = -18;
+      sun.shadow.camera.right = 18;
+      sun.shadow.camera.top = 18;
+      sun.shadow.camera.bottom = -18;
+      scene.add(sun);
+
+      const water = new THREE.Mesh(
+        new THREE.PlaneGeometry(180, 180, 1, 1),
+        new THREE.MeshStandardMaterial({ color:0x147e9b, roughness:0.34, metalness:0.12 })
+      );
+      water.rotation.x = -Math.PI / 2;
+      water.position.y = -0.18;
+      water.receiveShadow = true;
+      scene.add(water);
+
+      const island = new THREE.Group();
+      scene.add(island);
+
+      const sand = new THREE.Mesh(
+        new THREE.CylinderGeometry(6.1, 6.5, 1.25, 64, 1),
+        new THREE.MeshStandardMaterial({ color:0xe7c78a, roughness:0.95 })
+      );
+      sand.position.y = 0.15;
+      sand.castShadow = true;
+      sand.receiveShadow = true;
+      island.add(sand);
+
+      const grass = new THREE.Mesh(
+        new THREE.CylinderGeometry(4.85, 5.55, 1.05, 64, 1),
+        new THREE.MeshStandardMaterial({ color:0x4c9b62, roughness:1 })
+      );
+      grass.position.y = 0.88;
+      grass.castShadow = true;
+      grass.receiveShadow = true;
+      island.add(grass);
+
+      const summit = new THREE.Mesh(
+        new THREE.SphereGeometry(3.7, 48, 28, 0, Math.PI * 2, 0, Math.PI * 0.48),
+        new THREE.MeshStandardMaterial({ color:0x5eaa68, roughness:1 })
+      );
+      summit.scale.y = 0.43;
+      summit.position.y = 1.12;
+      summit.castShadow = true;
+      island.add(summit);
+
+      const trunkMat = new THREE.MeshStandardMaterial({ color:0x795238, roughness:1 });
+      const leafMat = new THREE.MeshStandardMaterial({ color:0x176b50, roughness:0.9 });
+      function addTree(x,z,s=1) {
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09*s,0.14*s,0.72*s,8),trunkMat);
+        trunk.position.y = 0.36*s;
+        trunk.castShadow = true;
+        tree.add(trunk);
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.62*s,1.55*s,9),leafMat);
+        crown.position.y = 1.25*s;
+        crown.castShadow = true;
+        tree.add(crown);
+        tree.position.set(x,1.43,z);
+        island.add(tree);
+      }
+      [[-3.1,-1.2,.9],[-2.6,2.0,.8],[2.8,-1.8,1.0],[3.0,1.5,.85],[0.3,3.1,.75],[-0.4,-3.2,.9]].forEach(v=>addTree(...v));
+
+      const house = new THREE.Group();
+      const walls = new THREE.Mesh(new THREE.BoxGeometry(2.2,1.55,1.8),new THREE.MeshStandardMaterial({color:0xf1dfb9,roughness:0.9}));
+      walls.position.y = 2.2;
+      walls.castShadow = true;
+      house.add(walls);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(1.65,1.05,4),new THREE.MeshStandardMaterial({color:0xb85e46,roughness:0.9}));
+      roof.rotation.y = Math.PI/4;
+      roof.position.y = 3.48;
+      roof.scale.set(1,1,0.78);
+      roof.castShadow = true;
+      house.add(roof);
+      const door = new THREE.Mesh(new THREE.BoxGeometry(.42,.85,.06),new THREE.MeshStandardMaterial({color:0x684735}));
+      door.position.set(0,1.98,.93);
+      house.add(door);
+      house.position.set(.2,0,-.2);
+      island.add(house);
+
+      const path = new THREE.Mesh(
+        new THREE.RingGeometry(1.45,1.9,48),
+        new THREE.MeshStandardMaterial({color:0xd9c18e,roughness:1,side:THREE.DoubleSide})
+      );
+      path.rotation.x = -Math.PI/2;
+      path.position.set(.2,1.46,-.2);
+      island.add(path);
+
+      const clouds = new THREE.Group();
+      const cloudMat = new THREE.MeshStandardMaterial({color:0xffffff,roughness:1});
+      for(let i=0;i<7;i++){
+        const c = new THREE.Group();
+        for(let j=0;j<4;j++){
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(.65+Math.random()*.28,14,10),cloudMat);
+          puff.position.set((j-1.5)*.65,Math.random()*.22,Math.random()*.22);
+          c.add(puff);
+        }
+        c.position.set(-24+i*8,12+(i%3)*1.4,-20-(i%2)*8);
+        clouds.add(c);
+      }
+      scene.add(clouds);
+
+      const clock = new THREE.Clock();
+      function animate(){
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        water.material.color.setHSL(.52 + Math.sin(t*.12)*.012,.72,.34);
+        clouds.position.x = Math.sin(t*.025)*2;
+        controls.update();
+        renderer.render(scene,camera);
+      }
+      animate();
+
+      addEventListener('resize',()=>{
+        camera.aspect = innerWidth/innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth,innerHeight);
+        renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      });
+    } catch (err) {
+      errorBox.style.display='block';
+      errorBox.textContent='3D 場景載入失敗：'+(err?.message||String(err))+'。請確認瀏覽器支援 WebGL，並可連線至 jsDelivr CDN。';
+    }
+  </script>
+</body>
+</html>
