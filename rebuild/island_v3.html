@@ -37,7 +37,7 @@
     <p>v3 七島地標與主題資訊：點選島嶼查看主題資訊卡，再開啟對應網站。</p>
     <div class="hint">操作：左鍵拖曳旋轉、滾輪縮放、右鍵平移；點選島嶼或標籤查看資訊卡，再按卡片按鈕開啟網站。</div>
   </section>
-  <div class="status">v3 · 七島地標互動場景</div>
+  <aside class="info-card" id="infoCard" aria-live="polite"><button id="closeInfo" aria-label="關閉資訊卡" style="float:right">✕</button><h2 id="infoTitle"></h2><div class="topic" id="infoTopic"></div><p id="infoDescription"></p><div class="info-actions"><a id="openSite" href="#" target="_blank" rel="noopener noreferrer">開啟主題網站 ↗</a><button id="closeInfoBottom" type="button">返回島嶼</button></div></aside>\n  <div class="status">v3 · 七島地標互動場景</div>
   <div id="error" role="alert"></div>
   <script type="module">
     import * as THREE from 'three';
